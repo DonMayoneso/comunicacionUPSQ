@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Académico Titulación P69 - Comunicación UPSQ</title>
+    <link rel="icon" href="../assets/isotipoups.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <style>
+        /* Ajustes puntuales para la tabla del cronograma */
+        .schedule-table .col-num {
+            width: 75px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 1.05rem;
+        }
+        .schedule-table td {
+            vertical-align: middle;
+        }
+        .schedule-table .date-text {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .status-pill.is-past {
+            background-color: #eceff1;
+            color: #546e7a;
+        }
+        .status-pill.is-active {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status-pill.is-upcoming {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        .schedule-table tr.row-past td {
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="../index.html" class="logo-container">
+                <div class="logo-combined">
+                    <img src="../assets/upscomunicacionlogo.png" alt="UPS Comunicación">
+                </div>
+                <div class="logo-single">
+                    <img src="../assets/logocomunicacion.png" alt="Comunicación">
+                </div>
+            </a>
+            <div class="isotipo-ups">
+                <img src="../assets/logo30.png" alt="UPS">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación -->
+    <div id="navbar-placeholder" data-root="../"></div>
+    <script>
+        fetch(document.getElementById('navbar-placeholder').getAttribute('data-root') + 'navbar.html').then(r => r.text()).then(h => {
+            let c = document.getElementById('navbar-placeholder');
+            c.innerHTML = h.replace(/\{ROOT\}/g, c.getAttribute('data-root'));
+            c.querySelectorAll('script').forEach(s => eval(s.innerText));
+        });
+    </script>
+    
+    <main class="main-content">
+        <section class="page-hero minimal">
+            <div class="hero-container">
+                <h1>Unidad de Titulación</h1>
+                <p>Calendario Académico — Periodo Académico 69</p>
+            </div>
+        </section>
+
+        <section class="schedules-section">
+            <div class="container">
+                <div class="schedule-header">
+                    <h2>Cronograma Académico - Titulación</h2>
+                    <span class="schedule-badge">Periodo 69</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th class="col-num">N.º</th>
+                                <th>Actividad</th>
+                                <th>Fecha</th>
+                                <th>Duración / Plazo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-end="2026-10-16">
+                                <td class="time-col col-num">1</td>
+                                <td><strong>Ingreso a la Unidad de Titulación</strong></td>
+                                <td class="date-text">Hasta el 16 de octubre de 2026</td>
+                                <td><span class="room-tag">Fecha límite</span></td>
+                                <td><span class="status-pill"></span></td>
+                            </tr>
+                            <tr data-end="2027-01-20">
+                                <td class="time-col col-num">2</td>
+                                <td><strong>Entrega de Trabajos de Titulación</strong></td>
+                                <td class="date-text">Hasta el 20 de enero de 2027</td>
+                                <td><span class="room-tag">Fecha límite</span></td>
+                                <td><span class="status-pill"></span></td>
+                            </tr>
+                            <tr data-start="2027-01-21" data-end="2027-01-27">
+                                <td class="time-col col-num">3</td>
+                                <td><strong>Revisión por lectores</strong></td>
+                                <td class="date-text">21 al 27 de enero de 2027</td>
+                                <td><span class="room-tag">7 días calendario</span></td>
+                                <td><span class="status-pill"></span></td>
+                            </tr>
+                            <tr data-start="2027-01-28" data-end="2027-02-10">
+                                <td class="time-col col-num">4</td>
+                                <td><strong>Defensas de Trabajos de Titulación</strong></td>
+                                <td class="date-text">28 de enero al 10 de febrero de 2027</td>
+                                <td><span class="room-tag">Dos semanas</span></td>
+                                <td><span class="status-pill"></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contáctanos</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Campus el Girón, Ave 12 de Octubre 24-22, Quito 170143</p>
+                    <p>
+                        <i class="fas fa-phone"></i> 
+                        <a href="tel:+59323962900" class="footer-text-link">(+593) 2 3962900</a> ext.: 2126
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/informa.ups" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/carreradecomunicacionupsq/" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://x.com/indi_ups" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCJ78UoiJpFfgmJhzejwyEpQ" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="https://www.ups.edu.ec" target="_blank" rel="noopener noreferrer">Universidad Politécnica Salesiana</a></li>
+                    <li><a href="https://www.ups.edu.ec/inscripciones-quito" target="_blank" rel="noopener noreferrer">Admisiones</a></li>
+                    <li><a href="https://avac.ups.edu.ec" target="_blank" rel="noopener noreferrer">AVAC</a></li>
+                    <li><a href="https://bienestar.ups.edu.ec" target="_blank" rel="noopener noreferrer">Bienestar Estudiantil</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Comunicación UPSQ. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="../script.js"></script>
+    <script>
+        // Actualiza automáticamente la columna de Estado según la fecha actual
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            document.querySelectorAll('.schedule-table tbody tr[data-end]').forEach(row => {
+                const startAttr = row.getAttribute('data-start');
+                const endAttr = row.getAttribute('data-end');
+                const badge = row.querySelector('.status-pill');
+
+                const endDate = new Date(endAttr + 'T23:59:59');
+                const startDate = startAttr ? new Date(startAttr + 'T00:00:00') : null;
+
+                if (today > endDate) {
+                    row.classList.add('row-past');
+                    badge.classList.add('is-past');
+                    badge.textContent = 'Finalizado';
+                } else if (!startDate || (today >= startDate && today <= endDate)) {
+                    badge.classList.add('is-active');
+                    badge.textContent = 'En curso';
+                } else {
+                    badge.classList.add('is-upcoming');
+                    badge.textContent = 'Próximamente';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -10,6 +10,7 @@
                     <li><a href="{ROOT}comunicacionupsq/estudiantes.html" class="dropdown-item">RugeCom</a></li>
                     <li><a href="{ROOT}comunicacionupsq/malla-curricular.html" class="dropdown-item">Malla Curricular</a></li>
                     <li><a href="{ROOT}comunicacionupsq/horarios.html" class="dropdown-item">Horarios</a></li>
+                    <li><a href="{ROOT}comunicacionupsq/calendario_titulacion.html" class="dropdown-item">Calendario de Titulación</a></li>
                     <!--<li><a href="{ROOT}comunicacionupsq/examenhorarios.html" class="dropdown-item">Horario Exámenes P68</a></li>
                     <li><a href="{ROOT}comunicacionupsq/tour-virtual.html" class="dropdown-item">Tour Virtual</a></li>-->
                 </ul>
@@ -37,37 +38,70 @@
                 </ul>
             </li>
         </ul>
-        <button class="hamburger">☰</button>
+        <button class="hamburger" type="button" aria-label="Abrir menú">☰</button>
     </div>
 </nav>
 
-<!-- LÓGICA JS INDEPENDIENTE DEL NAVBAR -->
 <script>
     (function() {
-        // Lógica original del menú hamburguesa (Intacta)
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-        if (hamburger && navMenu) {
-            hamburger.addEventListener('click', () => {
+        const navElement = document.querySelector('nav');
+        if (!navElement || navElement.dataset.navInit === 'true') return;
+        navElement.dataset.navInit = 'true';
+
+        /* Fase de captura (true) para evitar conflictos con script.js */
+        navElement.addEventListener('click', function(e) {
+            const navMenu = navElement.querySelector('.nav-menu');
+            const hamburger = e.target.closest('.hamburger');
+            const dropdownToggle = e.target.closest('.dropdown-toggle');
+
+            if (hamburger && navMenu) {
+                e.preventDefault();
+                e.stopPropagation();
                 navMenu.classList.toggle('active');
-            });
+                return;
+            }
+
+            if (dropdownToggle && window.innerWidth <= 768) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdown = dropdownToggle.nextElementSibling;
+
+                if (dropdown) {
+                    const isOpen = dropdown.classList.contains('active');
+                    navElement.querySelectorAll('.dropdown-menu').forEach(function(other) {
+                        other.classList.remove('active');
+                    });
+                    if (!isOpen) {
+                        dropdown.classList.add('active');
+                    }
+                }
+            }
+        }, true);
+
+        /* Cerrar menú al tocar fuera en móvil */
+        document.addEventListener('click', function(e) {
+            const navMenu = navElement.querySelector('.nav-menu');
+            if (window.innerWidth <= 768 && navMenu && navMenu.classList.contains('active')) {
+                if (!navElement.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    navElement.querySelectorAll('.dropdown-menu').forEach(function(d) {
+                        d.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        /* Animación al hacer scroll solo en escritorio */
+        function handleScroll() {
+            navElement.style.transition = 'transform 0.3s ease';
+            if (window.innerWidth > 768 && window.scrollY > 0) {
+                navElement.style.transform = 'translateY(-14px)';
+            } else {
+                navElement.style.transform = 'translateY(0)';
+            }
         }
 
-        // NUEVA LÓGICA: Animación de -10px al hacer scroll
-        const navElement = document.querySelector('nav');
-        if (navElement) {
-            // Aplicamos una transición suave por JS para no tocar tu CSS
-            navElement.style.transition = 'transform 0.3s ease';
-            
-            window.addEventListener('scroll', () => {
-                // Si el usuario scrollea hacia abajo (mayor a 0)
-                if (window.scrollY > 0) {
-                    navElement.style.transform = 'translateY(-14px)';
-                } else {
-                    // Si el usuario vuelve exactamente arriba del todo
-                    navElement.style.transform = 'translateY(0)';
-                }
-            });
-        }
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('resize', handleScroll);
     })();
 </script>
